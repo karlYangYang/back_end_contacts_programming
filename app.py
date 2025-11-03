@@ -2,7 +2,6 @@ import pymysql
 from flask import Flask, request, jsonify, session
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
-import secrets
 
 # 数据库配置
 DB_USER = "root"
@@ -13,7 +12,9 @@ DB_NAME = "contacts_db"
 
 # 初始化Flask应用
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(16)
+# 使用固定的密钥，避免服务器重启后session失效
+# 生产环境应该从环境变量读取
+app.secret_key = 'your-secret-key-here-change-in-production'
 CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
 
 # 连接数据库
